@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student mental health score</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <section class="screen active" id="home">
+      <h1>Hello! Here’s your <b>day at a glance</b></h1>
+      <p id="today"></p>
+      <h2>Today’s stats</h2>
+      <div id="stats"></div>
+      <h2>Your 24 hours</h2>
+      <div class="card">
+        <div class="dial">
+          <svg id="dial" viewBox="0 0 120 120" role="img" aria-label="Your 24 hours"><circle class="track" cx="60" cy="60" r="50"/></svg>
+          <div><strong id="free"></strong><span id="freeText"></span></div>
+        </div>
+        <ul id="legend"></ul>
+      </div>
+    </section>
+
+    <section class="screen" id="checkin">
+      <h2>Check-in</h2>
+      <form id="form">
+      <fieldset>
+        <legend>Your day, in hours</legend>
+        <div class="sliders">
+          <label>Sleep <output></output><input type="range" name="Sleep_Hours_Per_Night" min="0" max="14" step="0.5" value="7"></label>
+          <label>Study <output></output><input type="range" name="Study_Hours" min="0" max="16" step="0.5" value="4"></label>
+          <label>Social media <output></output><input type="range" name="Avg_Daily_Usage_Hours" min="0" max="16" step="0.5" value="4"></label>
+          <label>Physical activity <output></output><input type="range" name="Physical_Activity_Hours" min="0" max="8" step="0.5" value="1"></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>About you</legend>
+        <div class="grid">
+          <label>Age<input type="number" name="Age" min="10" max="100" value="20" required></label>
+          <div>Gender<div class="chips" role="radiogroup" aria-label="Gender"><label><input type="radio" name="Gender" value="Female" checked><span>Female</span></label><label><input type="radio" name="Gender" value="Male"><span>Male</span></label></div></div>
+          <label>Country<select name="Country"><option>India</option><option>USA</option><option>Canada</option><option>Australia</option><option>UK</option><option>Germany</option><option>Mexico</option><option>Turkey</option><option>France</option><option>Other</option></select></label>
+          <label>Academic level<select name="Academic_Level"><option>Undergraduate</option><option>Graduate</option><option>High School</option></select></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Phone habits and stress</legend>
+        <div class="grid">
+          <label>Most used platform<select name="Most_Used_Platform"><option>Instagram</option><option>YouTube</option><option>WhatsApp</option><option>Snapchat</option><option>TikTok</option><option>Facebook</option><option>Twitter</option><option>LinkedIn</option><option>LINE</option><option>KakaoTalk</option><option>VKontakte</option><option>WeChat</option></select></label>
+          <label>Main purpose<select name="Purpose_Of_Use"><option>Entertainment</option><option>Education</option><option>Networking</option><option>News</option></select></label>
+          <label>Phone unlocks per day<input type="number" name="Daily_Unlocks" min="0" step="1" value="60" required></label>
+          <div class="wide">Stress level<div class="chips" role="radiogroup" aria-label="Stress Level"><label><input type="radio" name="Stress_Level" value="Low"><span>Low</span></label><label><input type="radio" name="Stress_Level" value="Medium" checked><span>Medium</span></label><label><input type="radio" name="Stress_Level" value="High"><span>High</span></label><label><input type="radio" name="Stress_Level" value="Very High"><span>Very High</span></label></div></div>
+        </div>
+      </fieldset>
+
+      <button type="submit">Predict score</button>
+    </form>
+    </section>
+
+    <section class="screen" id="result" aria-live="polite">
+      <h2>Your score</h2>
+      <div class="card">
+        <div class="gauge">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="50"/><circle id="ring" cx="60" cy="60" r="50" pathLength="10"/></svg>
+          <p><span id="score">–</span><small>out of 10</small></p>
+        </div>
+        <p id="delta"></p>
+        <p id="message">Complete the check-in, then select “Predict score”.</p>
+      </div>
+      <h2>Recent predictions</h2>
+      <div class="card" id="history"><p>Your results will appear here.</p></div>
+      <p class="note">This is a model’s estimate, not a medical assessment. If you’re struggling, talk to a counsellor or someone you trust. In India, Tele-MANAS is free on 14416.</p>
+    </section>
+  </main>
+  <nav>
+    <button type="button" data-go="home" class="on">Home</button>
+    <button type="button" data-go="checkin">Check-in</button>
+    <button type="button" data-go="result">Result</button>
+  </nav>
+  <script src="script.js"></script>
+</body>
+</html>

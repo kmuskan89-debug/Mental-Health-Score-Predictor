@@ -3,11 +3,19 @@ from fastapi import FastAPI
 from pydantic import BaseModel, Field
 from typing import Literal
 import pandas as pd
+from fastapi.middleware.cors import CORSMiddleware
 
 #load the model
 model = joblib.load('Mental_Health_Model.pkl')
 
 app = FastAPI()
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 top_countries = ['Other','India','USA','Canada','Australia','UK','Germany','Mexico','Turkey','France']
 
